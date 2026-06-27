@@ -1,1 +1,18 @@
-<p>products-grid works!</p>
+<div class="bg-gray-100 p-6 h-full">
+  <h1 class="text-2x1 font-bold text-gray-900 mb-6">
+    @if (category() != 'all') {
+       {{ category() }}
+    }
+    @else {
+      Todos los productos
+    }
+  </h1>
+
+  <div class="responsive-grid">
+    @for (product of filteredProducts(); track product.id) {
+      <app-product-card [product]="product" />
+    }
+</div>
+</div>
+
+
