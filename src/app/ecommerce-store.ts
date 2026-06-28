@@ -1130,27 +1130,35 @@ export const EcommerceStore = signalStore(
     category: 'Todos',
     wishListItems: []
   } as EcommerceState),
-  withComputed(({ category, products }) => ({
+  withComputed(({ category, products, wishListItems }) => ({
     filteredProducts: computed(()=> {
 
     if(category() === 'Todos') return products();
 
     return products().filter(p => p.category == category())
-  }),
+    }),
+    wishListCount: computed(() => wishListItems().length),
   })),
   withMethods((store,toaster = inject(Toaster)) => ({
     setCategory: signalMethod<string>((category: string) => {
       patchState(store, { category })
     }),
+
     addToWishList: (product: Product) => {
       const updatedWishListItems = produce(store.wishListItems(), (draft) => {
-        if (draft.find(p => p.id === product.id)){
+        if (!draft.find(p => p.id === product.id)){
           draft.push(product);
         }
       });
       patchState(store, { wishListItems: updatedWishListItems });
       toaster.success("Producto agregado a la lista de deseos")
-    }
-    }
-  ))
+    },
+
+    removeFromWishList: (product: Product) => {
+      patchState(store, {
+        wishListItems: store.wishListItems().filter((p) => p.id !== product.id),
+      });
+      toaster.success('Producto removido de la lista de deseos')
+    },
+    }))
 )
