@@ -1,10 +1,12 @@
 import { computed } from "@angular/core";
 import { Product } from "./models/product";
 import { patchState, signalMethod, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
+import { produce } from 'immer';
 
 export type EcommerceState = {
   products: Product[];
-  category: string
+  category: string;
+  wishListItems: Product[];
 }
 
 export const EcommerceStore = signalStore(
@@ -1124,8 +1126,9 @@ export const EcommerceStore = signalStore(
     }
 
   ],
-    category: 'Todos'
-  }),
+    category: 'Todos',
+    wishListItems: []
+  } as EcommerceState),
   withComputed(({ category, products }) => ({
     filteredProducts: computed(()=> {
 
@@ -1137,7 +1140,15 @@ export const EcommerceStore = signalStore(
   withMethods((store) => ({
     setCategory: signalMethod<string>((category: string) => {
       patchState(store, { category })
-    })
+    }),
+    addToWishList: (product: Product) => {
+      const updatedWishListItems = produce(store.wishListItems(), (draft) => {
+        if (draft.find(p => p.id === product.id)){
+          draft.push(product);
+        }
+      });
+      patchState(store, { wishListItems: updatedWishListItems });
+    }
     }
   ))
 )
