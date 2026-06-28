@@ -20,10 +20,10 @@
         {{ category() }}
     </h1>
     <p class="text-base text-gray-600 mb-6">
-      {{ filteredProducts().length }} Productos encontrados
+      {{ store.filteredProducts().length }} Productos encontrados
     </p>
     <div class="responsive-grid">
-      @for (product of filteredProducts(); track product.id) {
+      @for (product of store.filteredProducts(); track product.id) {
         <app-product-card [product]="product" />
       }
     </div>
