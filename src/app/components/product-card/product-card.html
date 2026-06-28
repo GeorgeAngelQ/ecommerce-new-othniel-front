@@ -17,12 +17,15 @@
       {{ product().inStock ? 'En Stock' : 'Sin Stock' }}
     </div>
     <div class="flex item-center justify-between mt-auto">
-      <span class="text-2x1 font-bold text-gray-900">
-        S/. {{ product().price }}
+      <span class="text-2xl font-bold text-gray-900">
+        S/ {{ product().price }}
       </span>
-      <button matButton="filled" class="flex items-center gap-2" (click) = "addToCartClicked.emit(product())">
+      <button matButton="filled" class="flex items-center gap-2 w-[120px] min-h-12" (click) = "addToCartClicked.emit(product())">
           <mat-icon>shopping_cart</mat-icon>
-          Agregar al carrito
+            <span class="whitespace-normal leading-none b-4">
+              Agregar<br>
+              al carrito
+            </span>
         </button>
     </div>
   </div>
