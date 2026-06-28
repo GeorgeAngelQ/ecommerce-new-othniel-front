@@ -19,5 +19,9 @@ export class ProductsGrid {
   store = inject(EcommerceStore)
 
   categories = signal<string[]>(['Todos','Laptops','Smartphones','Audio','Wearables',
-                                  'Redes','Oficina','Gaming','Seguridad','Tablets','Accesorios'])
+                                  'Redes','Oficina','Gaming','Seguridad','Tablets','Accesorios']);
+
+  constructor() {
+    this.store.setCategory(this.category);
+  }
 }

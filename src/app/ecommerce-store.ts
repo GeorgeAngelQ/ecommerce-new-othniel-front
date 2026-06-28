@@ -1,6 +1,6 @@
 import { computed } from "@angular/core";
 import { Product } from "./models/product";
-import { signalStore, withComputed, withState } from '@ngrx/signals';
+import { patchState, signalMethod, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 
 export type EcommerceState = {
   products: Product[];
@@ -1132,6 +1132,12 @@ export const EcommerceStore = signalStore(
     if(category() === 'Todos') return products();
 
     return products().filter(p => p.category == category())
-  })
-  }))
+  }),
+  })),
+  withMethods((store) => ({
+    setCategory: signalMethod<string>((category: string) => {
+      patchState(store, { category })
+    })
+    }
+  ))
 )
