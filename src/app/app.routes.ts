@@ -6,7 +6,7 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: 'products/all',
+    redirectTo: 'products/todos',
   },
   {
     path: 'products/:category',
