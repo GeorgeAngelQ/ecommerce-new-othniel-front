@@ -17,17 +17,23 @@
   </mat-sidenav>
   <mat-sidenav-content class="bg-gray-100 p-6 h-full">
     <h1 class="text-2xl font-bold text-gray-900">
-        {{ category() }}
+        @if (category() != 'all'){
+          {{ category() }}
+        }
+        @else {
+          Todos
+        }
     </h1>
     <p class="text-base text-gray-600 mb-6">
       {{ store.filteredProducts().length }} Productos encontrados
     </p>
     <div class="responsive-grid">
       @for (product of store.filteredProducts(); track product.id) {
-        <app-product-card [product]="product" />
+        <app-product-card [product]="product">
+          <app-toogle-wishlist-button class="!absolute z-10 top-3 right-3" [product] = "product" />
+        </app-product-card>
       }
     </div>
   </mat-sidenav-content>
 </mat-sidenav-container>
 
-<div class="bg-gray-100 p-6 h-full"></div>

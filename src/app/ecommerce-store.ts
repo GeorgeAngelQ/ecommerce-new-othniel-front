@@ -1133,7 +1133,7 @@ export const EcommerceStore = signalStore(
   withComputed(({ category, products, wishListItems }) => ({
     filteredProducts: computed(()=> {
 
-    if(category() === 'Todos') return products();
+    if(category() === 'Todos' || category()=== 'all') return products();
 
     return products().filter(p => p.category == category())
     }),
@@ -1159,6 +1159,10 @@ export const EcommerceStore = signalStore(
         wishListItems: store.wishListItems().filter((p) => p.id !== product.id),
       });
       toaster.success('Producto removido de la lista de deseos')
+    },
+
+    clearWishList: () => {
+      patchState(store, { wishListItems: [] });
     },
     }))
 )

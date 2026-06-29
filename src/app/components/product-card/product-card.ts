@@ -14,16 +14,4 @@ export class ProductCard {
   product = input.required<Product>();
 
   addToCartClicked = output<Product>();
-
-  store = inject(EcommerceStore);
-
-  isInWishList = computed(() => this.store.wishListItems().find(p => p.id === this.product().id))
-  toggleWishList(product: Product) {
-    if (this.isInWishList()){
-      this.store.removeFromWishList(product);
-    }
-    else {
-      this.store.addToWishList(product);
-    }
-  }
 }

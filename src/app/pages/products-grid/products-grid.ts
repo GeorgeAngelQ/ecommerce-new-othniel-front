@@ -4,17 +4,18 @@ import { MatSidenav, MatSidenavContainer,MatSidenavContent } from '@angular/mate
 import { MatListModule, MatListItem } from '@angular/material/list';
 import { RouterLink } from "@angular/router";
 import { EcommerceStore } from '../../ecommerce-store';
+import { ToogleWishlistButton } from "../../components/toogle-wishlist-button/toogle-wishlist-button";
 
 @Component({
   selector: 'app-products-grid',
-  imports: [ProductCard, MatSidenav, MatSidenavContainer, MatSidenavContent, MatListModule, MatListItem, RouterLink],
+  imports: [ProductCard, MatSidenav, MatSidenavContainer, MatSidenavContent, MatListModule, MatListItem, RouterLink, ToogleWishlistButton],
   templateUrl: './products-grid.html',
   styles: ``,
   standalone: true
 })
 export class ProductsGrid {
 
-  category = input<string>('Todos');
+  category = input<string>('all');
 
   store = inject(EcommerceStore)
 
