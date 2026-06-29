@@ -3,11 +3,13 @@ import { Product } from "./models/product";
 import { patchState, signalMethod, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { produce } from 'immer';
 import { Toaster } from "./services/toaster";
+import { CartItem } from "./models/cart";
 
 export type EcommerceState = {
   products: Product[];
   category: string;
   wishListItems: Product[];
+  cartItems: CartItem[]
 }
 
 export const EcommerceStore = signalStore(
@@ -1128,9 +1130,10 @@ export const EcommerceStore = signalStore(
 
   ],
     category: 'Todos',
-    wishListItems: []
+    wishListItems: [],
+    cartItems: [],
   } as EcommerceState),
-  withComputed(({ category, products, wishListItems }) => ({
+  withComputed(({ category, products, wishListItems, cartItems }) => ({
     filteredProducts: computed(()=> {
 
     if(category() === 'Todos' || category()=== 'all') return products();
@@ -1138,6 +1141,7 @@ export const EcommerceStore = signalStore(
     return products().filter(p => p.category == category())
     }),
     wishListCount: computed(() => wishListItems().length),
+    cartCount: computed(() => cartItems().length)
   })),
   withMethods((store,toaster = inject(Toaster)) => ({
     setCategory: signalMethod<string>((category: string) => {
@@ -1163,6 +1167,22 @@ export const EcommerceStore = signalStore(
 
     clearWishList: () => {
       patchState(store, { wishListItems: [] });
+    },
+
+    addToCart:(product: Product, quantity: 1) => {
+      const existingItemIndex = store.cartItems().findIndex(i => i.product.id === product.id);
+
+      const updatedCartItems = produce(store.cartItems(), (draft) => {
+        if (existingItemIndex !== -1) {
+          draft[existingItemIndex].quantity += quantity;
+          return;
+        }
+        draft.push({
+          product, quantity
+        })
+      })
+      patchState(store, { cartItems: updatedCartItems });
+      toaster.success(existingItemIndex !== -1 ? 'El producto ya se encuentra en el carrito' : 'Producto agregado al carrito')
     },
     }))
 )
