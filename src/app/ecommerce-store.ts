@@ -1184,5 +1184,13 @@ export const EcommerceStore = signalStore(
       patchState(store, { cartItems: updatedCartItems });
       toaster.success(existingItemIndex !== -1 ? 'El producto ya se encuentra en el carrito' : 'Producto agregado al carrito')
     },
+
+    setItemQuantity: (params: {productId: string, quantity: number}) => {
+      const index = store.cartItems().findIndex(c => c.product.id === params.productId);
+      const updated = produce(store.cartItems(), (draft) => {
+          draft[index].quantity = params.quantity;
+      });
+      patchState(store, { cartItems: updated });
+    }
     }))
 )
