@@ -8,4 +8,13 @@
       <p class="text-gray-500 text-sm">Tienes {{ store.wishListCount() }} artículos en tu lista de deseos para más tarde</p>
     </div>
   </div>
+  <div class="flex items-center gap-3">
+    <button matButton routerLink="/wishlist">
+      Ver Todos
+    </button>
+    <button matButton="filled" (click) = "store.addAllWishListToCart()">
+      <mat-icon>shopping_cart</mat-icon>
+      Agregar todo al carrito
+    </button>
+  </div>
 </div>
